@@ -1,0 +1,33 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>View Meeting</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+      <tr>			
+          <th class="p-3 mb-2 bg-primary text-light">Date </th>
+          <th class="p-3 mb-2 bg-primary text-light">Place </th>
+          <th class="p-3 mb-2 bg-primary text-light">Location</th>
+          <th class="p-3 mb-2 bg-primary text-light">Agenda</th>
+      </tr> 
+      
+      {% for i in pd_list %}
+      <tr>
+              <td>{{i.date}}</td>
+              <td>{{i.place}}</td>
+              <td>{{i.location}}</td>
+              <td>{{i.agenda}}</td>
+  
+      </tr>  
+      {% endfor %}
+  
+  </table>
+</div>
+{% endblock %}

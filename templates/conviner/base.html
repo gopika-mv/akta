@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="TemplateMo">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+
+    <title>(AKTA)</title>
+
+    <!-- Bootstrap core CSS -->
+    <link href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="{% static 'assets/css/fontawesome.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/templatemo-finance-business.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/owl.css' %}">
+<!--
+
+Finance Business TemplateMo
+
+https://templatemo.com/tm-545-finance-business
+
+-->
+  </head>
+  <header class="">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="/admin"><h2>All Kerala T A</h2></a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarResponsive">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item active">
+              <a class="nav-link" href="/conviner">Home
+                <span class="sr-only">(current)</span>
+              </a>
+            </li>
+            {% comment %} <li class="nav-item">
+              <a class="nav-link" href="about.html">About Us</a>
+            </li>   {% endcomment %}
+            <li class="nav-item">
+              <a class="nav-link" href="abc">Pending Joins</a>
+            </li>                          
+            <li class="nav-item">
+              <a class="nav-link" href="bbc">Pending Loans</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="Add_meeting">Add Meeting</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="SendNotificationView">Send Notifications</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="view_regulation">View Regulations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="select_groups">Select Shg</a>
+            </li>
+            <li class="nav-item">
+              <li class="nav-item">
+                <a class="nav-link" href="logout">LogOut </a>
+              </li>
+              </form>
+            </li> 
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <body>
+
+  {% block content %}
+
+
+  {% endblock %}
+  <br><br><br><br><br>
+   <!-- Footer Starts Here -->
+  <!-- Bootstrap core JavaScript -->
+  <script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
+  <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+  <!-- Additional Scripts -->
+  <script src="{% static 'assets/js/custom.js' %}"></script>
+  <script src="{% static 'assets/js/owl.js' %}"></script>
+  <script src="{% static 'assets/js/slick.js' %}"></script>
+  <script src="{% static 'assets/js/accordions.js' %}"></script>
+
+  <script language = "text/Javascript"> 
+    cleared[0] = cleared[1] = cleared[2] = 0; //set a cleared flag for each field
+    function clearField(t){                   //declaring the array outside of the
+    if(! cleared[t.id]){                      // function makes it static and global
+        cleared[t.id] = 1;  // you could use true and false, but that's more typing
+        t.value='';         // with more chance of typos
+        t.style.color='#fff';
+        }
+    }
+  </script>
+
+</body>
+</html>

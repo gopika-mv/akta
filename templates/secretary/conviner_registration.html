@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Registration Form</title>
+  <link rel="stylesheet" href="{% static "style.css" %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .previous-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #f0f0f0;
+      color: #333;
+      text-decoration: none;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .previous-button:hover {
+      background-color: #ddd;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="title">Conviner Registration</div>
+  <div class="content">
+    <form action="" method="post">
+      {% csrf_token %}
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Full Name</span>
+          <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Username</span>
+          <input type="text" name="username" placeholder="Enter your name" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Email</span>
+          <input type="text" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Phone Number</span>
+          <input type="tel" name="phone" placeholder="Enter your number" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Address</span>
+          <input type="tel" name="address" placeholder="Enter your Address" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Group</span>
+          <select name="group" id="group">
+            {% for group in pd_list %}
+            <option value="{{ group.id }}">{{ group.name }}</option>
+            {% endfor %}
+        </select>
+        </div>
+        <div class="input-box">
+          <span class="details">Password</span>
+          <input type="password" name="password" placeholder="Enter your password" required>
+        </div>
+      </div>
+      <div class="button">
+        <input type="submit" value="Register">
+      </div>
+      <div class="button">
+        <a href="../secretary" class="previous-button">Back to Previous</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+<br><br><br>
+<br><br><br>
+<h1>Select Groups</h1>
+
+<ul>
+{% for group in groups %}
+<li><a href="{% url 'secretary:view_group_members' group.id %}">{{ group.name }}</a></li>
+{% endfor %}
+</ul>
+{% endblock %}

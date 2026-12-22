@@ -1,0 +1,67 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+  alert("{{ message }}");
+</script>
+{% endif %}
+<br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Admin Notification Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+        <tr>			
+            <th class="p-3 mb-2 bg-primary text-light">Topic</th>
+            <th class="p-3 mb-2 bg-primary text-light">Message</th> 
+        </tr> 
+            
+        {% for message in messages %}
+        <tr>
+            <td>{{ message.topic }}</td>
+            <td>{{ message.notification }}</td>
+        </tr>  
+        {% endfor %}
+    </table>
+    <div class="button">
+        <a href="../user" class="previous-button">Back to Previous</a>
+      </div>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+/* Custom CSS styles */
+.container {
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #007bff;
+    color: white;
+}
+
+/* Add more custom styles here */
+</style>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// JavaScript code
+document.addEventListener("DOMContentLoaded", function() {
+    // Add any interactive features or animations here
+});
+</script>
+{% endblock %}

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+        }
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        h2 {
+            text-align: center;
+            color: #3498db;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .message {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .previous-button {
+            display: block;
+            text-align: center;
+            padding: 12px;
+            background-color: #6c757d;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        .previous-button:hover {
+            background-color: #5a6268;
+        }
+        .input-hint {
+            font-size: 12px;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Loan Application</h1>
+
+        {% if message %}
+            <div class="message {% if message.success %}success{% else %}error{% endif %}">
+                {{ message }}
+            </div>
+        {% endif %}
+
+        <h2>Apply for a Loan</h2>
+        <form method="post" enctype="multipart/form-data" id="loanForm">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="group_id">Select Group:</label>
+                <select name="group_id" id="group_id" required>
+                    <option value="">-- Select a group --</option>
+                    {% for group in groups %}
+                        <option value="{{ group.id }}">{{ group.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="applicant_name">Full Name:</label>
+                <input type="text" name="applicant_name" id="applicant_name" 
+                       placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loan_amount">Loan Amount (₹):</label>
+                <input type="number" name="loan_amount" id="loan_amount" 
+                       min="1000" max="100000" placeholder="1000 - 100000" required>
+                <div class="input-hint">Amount must be between ₹1,000 and ₹100,000</div>
+            </div>
+
+            <div class="form-group">
+                <label for="date_applied">Application Date:</label>
+                <input type="date" name="date_applied" id="date_applied" 
+                       value="{{ date_applied }}" max="{{ date_applied }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="account_number">Bank Account Number:</label>
+                <input type="text" name="account_number" id="account_number" 
+                       pattern="[0-9]{9,18}" placeholder="e.g. 1234567890" required>
+                <div class="input-hint">9-18 digit account number</div>
+            </div>
+
+            <div class="form-group">
+                <label for="ifsc">IFSC Code:</label>
+                <input type="text" name="ifsc" id="ifsc" 
+                       pattern="^[A-Z]{4}0[A-Z0-9]{6}$" placeholder="e.g. SBIN0001234" required>
+                <div class="input-hint">Format: 4 letters, 0, 6 alphanumeric characters</div>
+            </div>
+
+            <div class="form-group">
+                <label for="image">Upload ID Proof:</label>
+                <input type="file" name="image" id="image" 
+                       accept="image/*" required>
+                <div class="input-hint">Upload clear image of your ID proof (Max 2MB)</div>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">Submit Application</button>
+                <a href="../user" class="previous-button">Back to Dashboard</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Set today's date as default and max date
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateInput = document.getElementById('date_applied');
+            if (!dateInput.value) {
+                const today = new Date().toISOString().split('T')[0];
+                dateInput.value = today;
+                dateInput.max = today;
+            }
+
+            // IFSC code uppercase conversion
+            const ifscInput = document.getElementById('ifsc');
+            ifscInput.addEventListener('input', function() {
+                this.value = this.value.toUpperCase();
+            });
+
+            // Form validation
+            document.getElementById('loanForm').addEventListener('submit', function(e) {
+                const accountNumber = document.getElementById('account_number').value;
+                const ifscCode = document.getElementById('ifsc').value;
+                
+                // Validate account number (digits only)
+                if (!/^\d{9,18}$/.test(accountNumber)) {
+                    alert('Please enter a valid account number (9-18 digits)');
+                    e.preventDefault();
+                    return false;
+                }
+                
+                // Validate IFSC code
+                if (!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(ifscCode)) {
+                    alert('Please enter a valid IFSC code (e.g. SBIN0001234)');
+                    e.preventDefault();
+                    return false;
+                }
+                
+                return true;
+            });
+        });
+    </script>
+</body>
+</html>

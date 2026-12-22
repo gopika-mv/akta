@@ -1,0 +1,94 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <title>Responsive Registration Form</title>
+  <link rel="stylesheet" href="{% static "style.css" %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .previous-button {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #f0f0f0;
+      color: #333;
+      text-decoration: none;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .previous-button:hover {
+      background-color: #ddd;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="title">Tailor Registration</div>
+  <div class="content">
+    <form action="" method="post">
+      {% csrf_token %}
+      <div class="user-details">
+        <div class="input-box">
+          <span class="details">Full Name</span>
+          <input type="text" name="name" placeholder="Enter your name" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Username</span>
+          <input type="text" name="username" placeholder="Enter your name" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Email</span>
+          <input type="text" name="email" placeholder="Enter your email" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Phone Number</span>
+          <input type="text" name="phone" id="phone" class="input-text" pattern="[0-9]{10}" required>
+        </div>
+        <div class="input-box">
+          <span class="details">Address</span>
+          <input type="tel" name="address" placeholder="Enter your Address" required>
+        </div>
+        <div class="input-box">
+          <span class="details">District</span>
+          <select name= "District" id= "District" required="">
+            <option >Select District</option>
+            <option value="thiruvananthapuram">Thiruvananthapuram</option>
+            <option value="kollam">Kollam</option>
+            <option value="pathanamthitta">Pathanamthitta</option>
+            <option value="alappuzha">Alappuzha</option>
+            <option value="kottayam">Kottayam</option>
+            <option value="idukki">Idukki</option>
+            <option value="ernakulam">Ernakulam</option>
+            <option value="thrissur">Thrissur</option>
+            <option value="palakkad">Palakkad</option>
+            <option value="malappuram">Malappuram</option>
+            <option value="kozhikode">Kozhikode</option>
+            <option value="wayanad">Wayanad</option>
+            <option value="kannur">Kannur</option>
+            <option value="kasaragod">Kasaragod</option>
+          </select>
+        </div>
+        <div class="input-box">
+          <span class="details">Password</span>
+          <input type="password" name="password" id="password" class="input-text" pattern=".{8,}" title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one digit, and one special character" required>
+    </div>
+    <div class="input-box">
+        <span class="confirm-password">ConfirmPassword</span>
+        <input type="password" name="confirm_password" id="confirm_password" class="input-text" required>
+        </div>
+      </div>
+      <div class="button">
+        <input type="submit" value="Register">
+      </div>
+      <div class="button">
+        <a href="../" class="previous-button">Back to Previous</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>My Group</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-primary text-light">Group Name</th>
+                <th class="p-3 mb-2 bg-primary text-light">District</th>
+                <th class="p-3 mb-2 bg-primary text-light">Maximum Members</th> 
+                <th class="p-3 mb-2 bg-primary text-light">Your Deposit Amount</th> 
+                <th class="p-3 mb-2 bg-primary text-light">Group's Total Deposit Amount:</th> 
+                <th class="p-3 mb-2 bg-primary text-light">Add Deposit</th> 
+                <th class="p-3 mb-2 bg-primary text-light">View Group Notifications</th> 
+                
+            </tr>
+            {% if my_groups %}
+            {% for group in my_groups %}
+            <tr>
+                <td>Group Name: {{ group.name }}</td>
+                <td>District: {{ group.District }}</td>
+                <td>Maximum Members: {{ group.max_members }}</td>
+                <td>Your Deposit Amount: {{ deposit_amounts }}</td>
+                <td>Group's Total Deposit Amount: {{ group.deposit_amount }}</td>
+                <td>
+                    <form action="" method="post">
+                    {% csrf_token %}
+                    <input type="hidden" name="group_id" value="{{ group.id }}">
+                    <label for="deposit_amount">Add Deposit Amount:</label>
+                    <input type="number" id="deposit_amount" name="deposit_amount" step="0.01" required>
+                    <button type="submit">Submit</button>
+                </form></td>
+                <td>
+                    {% for group in my_groups %}
+                    <a href="{% url 'user:GroupNotificationsView' group.id %}" class="btn btn-success">View Group Notifications - {{ group.name }}</a>
+                    {% endfor %}
+                </td>
+                <td>
+                    {% for join_request in approved_join_requests.group.id %}
+                    <li>{{ join_request.tailor.username }} - Deposit Amount: {{ join_request.deposit_amount }}</li>
+                    {% endfor %}
+                </td>
+            </tr>  
+            {% endfor %}
+            {% else %}
+            <p>No groups found.</p>
+            {% endif %}
+    </table>
+    <div class="button">
+        <a href="../user" class="previous-button">Back to Previous</a>
+      </div>
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br>
+<br><br><br><br>
+    <h1>Loan Applications</h1>
+    <ul>
+        {% for loan_application in loan_applications %}
+            <li><a href="{% url 'secretary:loan_application_detail' loan_application.pk %}">{{ loan_application.applicant_name }}</a>
+                <p>Status: {{ loan_application.status }}</p></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>View Loan Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+      <tr>			
+          <th class="p-3 mb-2 bg-primary text-light">NAME </th>
+          <th class="p-3 mb-2 bg-primary text-light">SHG </th>
+          <th class="p-3 mb-2 bg-primary text-light">ACCOUNT NUMBER</th>
+          <th class="p-3 mb-2 bg-primary text-light">IFSC</th>
+          <th class="p-3 mb-2 bg-primary text-light">DATE APPLIED</th>
+          <th class="p-3 mb-2 bg-primary text-light">LOAN AMOUNT</th>
+          <th class="p-3 mb-2 bg-primary text-light">STATUS</th>
+
+
+      </tr> 
+      
+      {% for i in pd_list %}
+      <tr>
+              <td>{{i.applicant_name}}</td>
+              <td>{{i.group.name}}</td>
+              <td>{{i.account_number}}</td>
+              <td>{{i.ifsc}}</td>
+              <td>{{i.date_applied}}</td>
+              <td>{{i.loan_amount}}</td>
+              <td>{{i.status}}</td>
+      </tr>  
+      {% endfor %}
+  
+  </table>
+</div>
+{% endblock %}
+
+

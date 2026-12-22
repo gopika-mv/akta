@@ -1,0 +1,39 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br>
+<br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Annual Report - {{ year }}</strong></h1><br></center>
+    <table>
+        <thead>
+            <tr>
+                <th>Group Name||</th>
+                <th>Total Deposit Amount||</th>
+                <th>Total Approved Loan Amount||</th>
+                <th>Total Loan Repayments||</th>
+                <th>Remaining Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for group_data_list in financial_data.values %}
+                {% for group_data in group_data_list %}
+                    <tr>
+                        <td>{{ group_data.group_name }}</td>
+                        <td>{{ group_data.total_deposit_amount }}</td>
+                        <td>{{ group_data.total_approved_loan_amount }}</td>
+                        <td>{{ group_data.total_loan_repayments }}</td>
+                        <td>{{ group_data.remaining_balance }}</td>
+                    </tr>
+                {% endfor %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

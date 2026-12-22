@@ -1,0 +1,68 @@
+{% extends 'user/base.html' %}
+{% load static %}
+
+{% block content %}
+  {% if message %}
+    <script>
+      alert("{{message}}");
+    </script>
+  {% endif %}
+  <br><br><br><br>
+  <div class="callback-form">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="section-heading">
+            <h2>Apply Loan <em></em></h2>
+            <span></span>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <div class="contact-form">
+            <form method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="row">
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                  <fieldset>
+                    <label for="group_id">Select Group:</label>
+                    <select id="group_id" name="group_id" required>
+                      <option value="">-- Select a Group --</option>
+                      {% for group in groups %}
+                        <option value="{{ group.id }}">{{ group.name }} - {{ group.locality }}</option>
+                      {% endfor %}
+                    </select>
+                  </fieldset>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                  <fieldset>
+                    <input type="text" id="applicant_name" name="applicant_name" required>
+                  </fieldset>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                  <fieldset>
+                    <input type="number" id="loan_amount" name="loan_amount" min="1000" max="100000" required>
+                  </fieldset>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                  <fieldset>
+                    <input type="text" id="account_details" name="account_details" required>
+                  </fieldset>
+                </div>
+                <div class="col-lg-12">
+                  <fieldset>
+                    <input type="date" id="date_applied" name="date_applied" required>
+                  </fieldset>
+                </div>
+                <div class="col-lg-4 col-md-12 col-sm-12">
+                  <fieldset>
+                    <input type="file" id="image" name="image" accept="image/*" required>
+                  </fieldset>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>User Details</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-primary text-light">User Name </th>
+                <th class="p-3 mb-2 bg-primary text-light">Email</th>
+                <th class="p-3 mb-2 bg-primary text-light">Phone Number</th>
+                <th class="p-3 mb-2 bg-primary text-light">Address</th>
+                <th class="p-3 mb-2 bg-primary text-light">District</th>
+                <th class="p-3 mb-2 bg-primary text-light">Approve</th>
+                <th class="p-3 mb-2 bg-primary text-light">Reject</th>
+            </tr> 
+            
+            {% for i in user %}
+            <tr>
+                    <td>{{i.user.first_name}}</td>
+                    <td>{{i.user.email}}</td>
+                    <td>{{i.mobile}}</td>
+                    <td>{{i.address}}</td> 
+                    <td>{{i.District}}</td> 
+                    <td><a href="user_approve?id={{ i.user_id}}" class=" btn btn-success">Approve</a></td>
+                    <td><a href="user_reject?id={{ i.user_id}}" class=" btn btn-danger">Reject</a></td>
+            </tr> 
+            {% endfor %}
+
+    </table>
+</div>
+{% endblock %}

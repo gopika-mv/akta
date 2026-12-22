@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Loan Repayment</title>
+</head>
+<body>
+    <h1>Loan Repayment</h1>
+    <p>Repay your loan amount:</p>
+    <form method="  post" action="{% url 'user:loan_r' %}">
+        {% csrf_token %}
+        <input type="submit" value="Repay Loan">
+        <div class="button">
+            <a href="../user" class="previous-button">Back to Previous</a>
+          </div>
+    </form>
+</body>
+</html>

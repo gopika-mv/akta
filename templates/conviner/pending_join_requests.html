@@ -1,0 +1,38 @@
+{% extends 'conviner/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+
+<div class="container add-emp">		
+    <br><br><br><br>
+    <br><br><br><br>
+    <center><h1 style="color:black;"><strong>Pending Joins</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-primary text-light">Tailor </th>
+                <th class="p-3 mb-2 bg-primary text-light">Locality</th>
+                <th class="p-3 mb-2 bg-primary text-light">Group</th>
+                <th class="p-3 mb-2 bg-primary text-light">Approve/Reject</th>
+            </tr> 
+            {% if pending_requests %}
+            {% for join_request in pending_requests %}
+            <tr>
+                    <td>{{ join_request.tailor.name }}</td>
+                    <td>{{ join_request.tailor.District }}</td>
+                    <td>{{ join_request.group.name }}</td>
+                    <td> <a href="AcceptJoinRequestView?id={{ join_request.id }}" class="btn btn-success">Approve</a>
+                        <a href="RejectJoinRequestView?id={{ join_request.id }}" class="btn btn-success">Reject</a>
+                    </td>
+            {% endfor %}
+            {% endif %}
+
+            </tr>
+
+    </table>
+</div>
+{% endblock %}

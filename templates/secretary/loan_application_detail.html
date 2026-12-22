@@ -1,0 +1,50 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+	
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>LOAN DETAILS</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+      <tr>			
+          <th class="p-3 mb-2 bg-primary text-light">Applicant Name </th>
+          <th class="p-3 mb-2 bg-primary text-light">Group Name </th>
+          <th class="p-3 mb-2 bg-primary text-light">Loan Amount </th>
+          <th class="p-3 mb-2 bg-primary text-light">Account Number</th>
+          <th class="p-3 mb-2 bg-primary text-light">Ifsc Code</th>
+          <th class="p-3 mb-2 bg-primary text-light">Proof</th>
+          <th class="p-3 mb-2 bg-primary text-light">Status</th>
+          <th class="p-3 mb-2 bg-primary text-light">Approve/Reject</th>
+      </tr> 
+      <tr>
+              <td>{{ loan_application.applicant_name }}</td>
+              <td>{{loan_application.group.name}}</td>
+              <td>{{ loan_application.loan_amount }}</td>
+              <td>{{ loan_application.account_number }}</td>
+              <td>{{ loan_application.ifsc }}</td>
+              <td><a href="{{ loan_application.image.url }}" target="_blank">View Proof</td>
+              
+              <td>{{ loan_application.status }}</td>
+              {% if loan_application.status == "applied" or loan_application.status == "approved" %}
+              <td><form method="post" action="{% url 'secretary:loan_application_approval' loan_application.pk %}">
+                {% csrf_token %}
+                <input type="submit" name="action" value="approve">
+                <input type="submit" name="action" value="reject">
+            </form></td>
+              {% endif %}
+              
+            {% if error %}
+                <p>{{ error }}</p>
+            {% endif %}
+  
+      </tr>
+  
+  </table>
+</div>
+{% endblock %}
+

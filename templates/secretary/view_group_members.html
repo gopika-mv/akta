@@ -1,0 +1,30 @@
+{% extends 'secretary/base.html' %}
+{% load static %}
+{% block content %}
+<br><br><br><br><br><br><br><br>
+<h1>Group Members</h1>
+<br><br>
+<table>
+<thead>
+<tr>
+<th>Name&nbsp;&nbsp;&nbsp;</th>
+<th>Phone&nbsp;&nbsp;&nbsp;</th>
+<th>Deposit Amount&nbsp;&nbsp;&nbsp;</th>
+<th>Approve/Pending&nbsp;&nbsp;&nbsp;</th>
+<th>Date Applied&nbsp;&nbsp;&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+{% for group_member in group_members %}
+<tr>
+<td>{{ group_member.tailor.name }}&nbsp;&nbsp;&nbsp;</td>
+<td>{{ group_member.tailor.mobile }}&nbsp;&nbsp;&nbsp;</td>
+<td>{{ group_member.deposit_amount }}&nbsp;&nbsp;&nbsp;</td>
+<td>{{ group_member.status }}</td>
+<td>{{ group_member.date_applied }}</td>
+<td>{{ group_member.loan.loan_amount }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

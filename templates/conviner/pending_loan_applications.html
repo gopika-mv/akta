@@ -1,0 +1,33 @@
+{% extends 'conviner/base.html' %}
+{% load static %}
+{% block content %}
+{% if message %}
+<script>
+  alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br>
+<br><br><br>
+    <h1>Pending Loan Applications</h1>
+
+    {% if pending_applications %}
+        <ul>
+        {% for application in pending_applications %}
+            <li>
+                <strong>Applicant Name:</strong> {{ application.applicant_name }}<br>
+                <strong>Loan Amount:</strong> {{ application.loan_amount }}<br>
+                <strong>Account Details:</strong> {{ application.account_details }}<br>
+                <strong>Status:</strong> {{ application.status }}<br>
+                <strong>Image:</strong> {% if application.image %}<img src="{{ application.image.url }}" alt="Applicant Image" style="max-width: 200px;">{% endif %}<br>
+                <a href="AcceptLoanApplicationView?id={{ application.id }}" class="btn btn-success">Approve</a>
+                <a href="RejectLoanApplicationView?id={{ application.id }}" class="btn btn-success">Reject</a>
+            </li>
+            <hr>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No pending loan applications found.</p>
+    {% endif %}
+</body>
+</html>
+{% endblock %}

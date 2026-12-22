@@ -1,0 +1,25 @@
+{% extends 'user/base.html' %}
+{% load static %}
+{% block content %}
+{% if message %}
+<script>
+alert("{{ message }}")
+</script>
+{% endif %}
+<br><br><br><br>
+<div class="container add-emp">		
+    <center><h1 style="color:black;"><strong>Group Notifications - {{ group.name }}</strong></h1><br></center>
+    <table class="table table-bordered table-hover">
+            <tr>			
+                <th class="p-3 mb-2 bg-primary text-light">Group Notifications</th>
+                
+            </tr>
+            {% for notification in notifications %}
+            <tr>
+                <td>{{ notification.message }}</td>
+            </tr>  
+            {% endfor %}
+    </table>
+</div>
+
+{% endblock %}
